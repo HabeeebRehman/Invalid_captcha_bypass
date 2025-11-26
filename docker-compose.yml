@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  vulnerable-app:
+    build: ./vulnerable-app
+    container_name: captcha-vulnerable-app
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+    networks:
+      - captcha-network
+
+  attacker-box:
+    build: ./attacker-box
+    container_name: captcha-attacker-box
+    ports:
+      - "3001:80"
+    depends_on:
+      - vulnerable-app
+    networks:
+      - captcha-network
+
+networks:
+  captcha-network:
+    driver: bridge

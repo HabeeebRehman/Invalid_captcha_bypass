@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vulnerable CAPTCHA Lab</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: #f9f9f9;
+    }
+    h1 {
+      color: #2c3e50;
+      text-align: center;
+      border-bottom: 2px solid #3498db;
+      padding-bottom: 10px;
+    }
+    h2 {
+      color: #2980b9;
+      margin-top: 25px;
+    }
+    p {
+      margin-bottom: 15px;
+    }
+    .highlight {
+      background-color: #e3f2fd;
+      padding: 15px;
+      border-left: 4px solid #3498db;
+      margin: 20px 0;
+    }
+    .code {
+      background-color: #f0f0f0;
+      padding: 10px;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+    .warning {
+      color: #e74c3c;
+      font-weight: bold;
+    }
+    .success {
+      color: #27ae60;
+      font-weight: bold;
+    }
+    .act {
+      font-style: italic;
+      color: #7f8c8d;
+    }
+  </style>
+</head>
+<body>
+  <h1>Vulnerable CAPTCHA Lab</h1>
+  <p>This is a demo of an insecure CAPTCHA implementation, designed to help you understand and exploit CAPTCHA replay attacks.</p>
+
+  <div class="highlight">
+    <h2>🎬 The CAPTCHA Heist: How Hackers Exploit Logic Flaws</h2>
+
+    <h3 class="act">🎭 Act 1: The Illusion of Security</h3>
+    <p>Imagine you're at an <strong>exclusive nightclub</strong>. The bouncer (the website) only lets in people who can solve a riddle (the CAPTCHA). You solve it once, and he stamps your hand with a glowing ink (the CAPTCHA token). <span class="success">"Cool,"</span> you think, <span class="success">"now I'm in!"</span></p>
+    <p><span class="warning">But here's the twist:</span> <strong>The stamp never fades.</strong> You can walk out, come back tomorrow, flash the same stamp, and the bouncer lets you in—no questions asked. <strong>Forever.</strong></p>
+    <p>That's exactly what's happening in this lab. The CAPTCHA is like a <strong>magic stamp</strong> that never expires. Hackers? They're the sneaky party crashers who <strong>photocopy your stamp</strong> and use it to sneak in whenever they want.</p>
+
+    <h3 class="act">🕵️ Act 2: The Hacker's Playbook</h3>
+    <ol>
+      <li><strong>The Setup:</strong> You solve the CAPTCHA once. The server gives you a <span class="code">"golden ticket"</span> (the token). A hacker <strong>eavesdrops</strong> and steals a copy of your ticket.</li>
+      <li><strong>The Exploit:</strong> The hacker tries to log in. Instead of solving the CAPTCHA, they just <strong>flash your old ticket</strong>. The bouncer (server) checks the ticket... and lets them in. <span class="warning">No questions asked.</span></li>
+      <li><strong>The Aftermath:</strong> The club (website) is <strong>flooded with bots</strong>—all using the same old tickets. The bouncer (CAPTCHA) is <strong>completely useless</strong> because it never checks if the stamp is expired or already used.</li>
+    </ol>
+
+    <h3>💡 The Real-World Impact</h3>
+    <ul>
+      <li><strong>Brute Force Attacks:</strong> Hackers can try <strong>millions of passwords</strong> without ever solving another CAPTCHA.</li>
+      <li><strong>Automated Spam:</strong> Bots can <strong>create thousands of fake accounts</strong> using the same token.</li>
+      <li><strong>Security Theater:</strong> The website <em>looks</em> secure (because it has a CAPTCHA), but it's like a <strong>vault with the combination written on the door</strong>.</li>
+    </ul>
+
+    <h3>🔍 The Logic Flaw: Why This Happens</h3>
+    <p>The server <strong>forgot to do three critical checks</strong>:</p>
+    <ul>
+      <li>❌ <span class="warning">"Is this token expired?"</span> (Nope, it's immortal.)</li>
+      <li>❌ <span class="warning">"Has this token been used before?"</span> (Nope, it's a free pass.)</li>
+      <li>❌ <span class="warning">"Is the CAPTCHA answer even correct?"</span> (Nope, it accepts anything.)</li>
+    </ul>
+    <p>It's like a <strong>bank giving out unlimited withdrawals</strong> with the same receipt.</p>
+
+    <h3>🛡️ The Fix: How to Stop the Heist</h3>
+    <ul>
+      <li><strong>One-Time Use:</strong> Tokens should <strong>self-destruct</strong> after one use.</li>
+      <li><strong>Expiration Date:</strong> Tokens should <strong>expire after 5 minutes</strong>.</li>
+      <li><strong>Server-Side Validation:</strong> The server must <strong>actually check</strong> if the CAPTCHA is correct.</li>
+    </ul>
+
+    <h3>🎯 The Big Lesson</h3>
+    <p>Security isn't about <strong>looking secure</strong>—it's about <strong>being secure</strong>. A CAPTCHA is only as strong as the logic behind it. If the logic is broken, it's like <strong>locking your door but taping the key to the frame</strong>.</p>
+    <blockquote>
+      <p><em>"A CAPTCHA is like a ticket to a concert. If the same ticket works for every show, forever, it's not a ticket—it's a backstage pass for hackers."</em></blockquote>
+
+    <h3>🚀 Your Mission (If You're Testing This)</h3>
+    <ol>
+      <li>Solve the CAPTCHA once. Grab the token.</li>
+      <li>Replay the token in new login requests.</li>
+      <li>Watch the magic happen—the server lets you in, every time.</li>
+      <li>Report the flaw and save the day!</li>
+    </ol>
+
+    <h3>💥 Final Thought</h3>
+    <p><em>"The scariest vulnerabilities aren't the ones you can see—they're the ones hiding in plain sight, disguised as 'security.'"</em></p>
+  </div>
+
+  <p>Want to try this in a real lab? Or have questions about how to fix it? Let me know—I can guide you through the steps! 🚀</p>
+  <div style="text-align:center; margin-top: 24px;">
+  
+    <a href="/login" style="display:inline-block; padding:12px 24px; background:#3498db; color:#fff; text-decoration:none; border-radius:6px; font-weight:600;">Let's Explore →</a>
+  </div>
+</body>
+</html>
